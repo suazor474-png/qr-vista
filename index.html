@@ -31,7 +31,6 @@
     }
     #fecha-hora {
       position: absolute;
-      /* Ajusta estos 4 valores si queda un poco corrido */
       left: 52%;
       top: 77.3%;
       width: 43%;
@@ -56,17 +55,22 @@
   <script>
     function actualizarFechaHora() {
       const ahora = new Date();
-      const fmt = new Intl.DateTimeFormat("es-GT", {
+      const partes = new Intl.DateTimeFormat("en-GB", {
         timeZone: "America/Guatemala",
-        year: "numeric",
-        month: "2-digit",
         day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
         hour: "2-digit",
         minute: "2-digit",
         second: "2-digit",
-        hour12: false
-      });
-      document.getElementById("fecha-hora").textContent = fmt.format(ahora);
+        hour12: true
+      }).formatToParts(ahora);
+
+      const get = (type) => partes.find((p) => p.type === type)?.value || "";
+      const fecha = `${get("day")}/${get("month")}/${get("year")}`;
+      const hora = `${get("hour")}:${get("minute")}:${get("second")} ${get("dayPeriod").toUpperCase()}`;
+
+      document.getElementById("fecha-hora").textContent = `${fecha} ${hora}`;
     }
     actualizarFechaHora();
   </script>
